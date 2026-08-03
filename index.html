@@ -1,0 +1,1235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Date Night 🎬</title>
+<style>
+:root {
+--bg: #1a0a0a;
+--card-bg: #1e1111;
+--gold: #d4a853;
+--gold-light: #f0d78c;
+--red: #c0392b;
+--red-dark: #8b1a1a;
+--cream: #fdf5e6;
+--text: #e8d5c4;
+--text-light: #f5ebe0;
+--ticket-bg: #fdf8f0;
+--ticket-text: #2c1810;
+--popcorn-yellow: #f5c842;
+--butter: #f0a830;
+--caramel: #c67a2a;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Georgia', 'Times New Roman', serif;
+background: var(--bg);
+min-height: 100vh;
+overflow-x: hidden;
+color: var(--text);
+background-image:
+radial-gradient(ellipse at 20% 20%, rgba(180, 40, 40, 0.08) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 60%, rgba(180, 130, 50, 0.06) 0%, transparent 50%),
+radial-gradient(ellipse at 50% 90%, rgba(160, 30, 30, 0.07) 0%, transparent 50%);
+background-attachment: fixed;
+}
+
+/* Floating hearts background */
+.hearts-bg {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 0;
+overflow: hidden;
+}
+.heart-float {
+position: absolute;
+font-size: 20px;
+opacity: 0.15;
+animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+0% {
+transform: translateY(105vh) rotate(0deg) scale(0.5);
+opacity: 0;
+}
+10% {
+opacity: 0.2;
+}
+90% {
+opacity: 0.15;
+}
+100% {
+transform: translateY(-10vh) rotate(360deg) scale(1.2);
+opacity: 0;
+}
+}
+
+/* Main container */
+.main-container {
+position: relative;
+z-index: 1;
+max-width: 700px;
+margin: 0 auto;
+padding: 20px;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+/* Screen panels */
+.screen {
+display: none;
+width: 100%;
+animation: fadeSlideIn 0.6s ease-out;
+}
+.screen.active {
+display: block;
+}
+@keyframes fadeSlideIn {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* ============ SCREEN 1: PROPOSAL ============ */
+.proposal-card {
+background: var(--card-bg);
+border: 2px solid rgba(212, 168, 83, 0.4);
+border-radius: 24px;
+padding: 50px 30px;
+text-align: center;
+box-shadow:
+0 20px 60px rgba(0, 0, 0, 0.5),
+0 0 80px rgba(180, 50, 50, 0.15),
+inset 0 1px 0 rgba(255, 255, 255, 0.03);
+position: relative;
+overflow: visible;
+}
+.proposal-card::before {
+content: '';
+position: absolute;
+top: -1px;
+left: 30px;
+right: 30px;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+.proposal-icon {
+font-size: 70px;
+margin-bottom: 15px;
+animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+0%,
+100% {
+transform: translateY(0);
+}
+50% {
+transform: translateY(-18px);
+}
+}
+.proposal-title {
+font-size: 2.2em;
+color: var(--gold-light);
+margin-bottom: 8px;
+letter-spacing: 1px;
+text-shadow: 0 0 30px rgba(240, 215, 140, 0.3);
+}
+.proposal-subtitle {
+font-size: 1.3em;
+color: var(--text);
+margin-bottom: 6px;
+font-style: italic;
+}
+.proposal-detail {
+font-size: 0.95em;
+color: #c9a87c;
+margin-bottom: 30px;
+letter-spacing: 0.5px;
+}
+.button-row {
+display: flex;
+gap: 20px;
+justify-content: center;
+align-items: center;
+flex-wrap: wrap;
+position: relative;
+min-height: 60px;
+}
+.btn-yes {
+background: linear-gradient(135deg, #4a8c3f, #3d7235);
+color: #fff;
+border: 2px solid #5da84e;
+padding: 16px 50px;
+font-size: 1.3em;
+border-radius: 50px;
+cursor: pointer;
+font-family: 'Georgia', serif;
+letter-spacing: 1px;
+transition: all 0.3s ease;
+box-shadow: 0 8px 25px rgba(60, 140, 50, 0.35);
+z-index: 2;
+position: relative;
+}
+.btn-yes:hover {
+transform: scale(1.08);
+box-shadow: 0 12px 35px rgba(70, 160, 55, 0.5);
+background: linear-gradient(135deg, #55a348, #47883e);
+}
+.btn-yes:active {
+transform: scale(0.96);
+}
+.btn-no {
+background: linear-gradient(135deg, #8b3a3a, #6b2525);
+color: #f0c8c8;
+border: 2px solid #a04545;
+padding: 16px 50px;
+font-size: 1.3em;
+border-radius: 50px;
+cursor: pointer;
+font-family: 'Georgia', serif;
+letter-spacing: 1px;
+transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+position: relative;
+z-index: 1;
+box-shadow: 0 8px 25px rgba(120, 30, 30, 0.3);
+white-space: nowrap;
+}
+.btn-no:hover {
+background: linear-gradient(135deg, #9b4040, #7a2828);
+}
+.message-popup {
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%) scale(0);
+background: #2c1810;
+color: #f0d78c;
+padding: 14px 28px;
+border-radius: 30px;
+font-size: 1.1em;
+pointer-events: none;
+z-index: 100;
+white-space: nowrap;
+border: 1px solid rgba(212, 168, 83, 0.6);
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.message-popup.show {
+transform: translate(-50%, -50%) scale(1);
+animation: popBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popBounce {
+0% {
+transform: translate(-50%, -50%) scale(0);
+}
+70% {
+transform: translate(-50%, -50%) scale(1.1);
+}
+100% {
+transform: translate(-50%, -50%) scale(1);
+}
+}
+.no-attempt-counter {
+font-size: 0.8em;
+color: #a05555;
+margin-top: 8px;
+min-height: 20px;
+opacity: 0;
+transition: opacity 0.3s;
+}
+.no-attempt-counter.visible {
+opacity: 1;
+}
+
+/* ============ SCREEN 2: MOVIE SELECTION ============ */
+.section-title {
+text-align: center;
+font-size: 2em;
+color: var(--gold-light);
+margin-bottom: 8px;
+letter-spacing: 1px;
+text-shadow: 0 0 20px rgba(240, 215, 140, 0.25);
+}
+.section-subtitle {
+text-align: center;
+color: #c9a87c;
+margin-bottom: 30px;
+font-style: italic;
+font-size: 1em;
+}
+.movie-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 18px;
+}
+@media (max-width: 600px) {
+.movie-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+.proposal-title {
+font-size: 1.5em;
+}
+.proposal-subtitle {
+font-size: 1.1em;
+}
+.btn-yes,
+.btn-no {
+padding: 14px 35px;
+font-size: 1.1em;
+}
+.section-title {
+font-size: 1.5em;
+}
+}
+.movie-card {
+background: var(--card-bg);
+border: 2px solid rgba(212, 168, 83, 0.25);
+border-radius: 16px;
+overflow: hidden;
+cursor: pointer;
+transition: all 0.35s ease;
+text-align: center;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+position: relative;
+}
+.movie-card:hover {
+transform: translateY(-8px);
+border-color: var(--gold);
+box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 168, 83, 0.2);
+}
+.movie-card.selected {
+border-color: var(--gold-light) !important;
+box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.3), 0 16px 40px rgba(0, 0, 0, 0.5) !important;
+transform: translateY(-6px);
+}
+.movie-card.selected::after {
+content: '✓';
+position: absolute;
+top: 10px;
+right: 14px;
+background: var(--gold);
+color: #1a0a0a;
+width: 30px;
+height: 30px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+font-size: 16px;
+z-index: 2;
+}
+.movie-poster {
+width: 100%;
+aspect-ratio: 2/3;
+background: linear-gradient(135deg, #2a1515, #1a0f1a);
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+overflow: hidden;
+}
+/*
+* TO ADD YOUR OWN MOVIE POSTER IMAGES:
+* Replace the emoji+text inside each .movie-poster div with an <img> tag like:
+* <img src="your-image.jpg" alt="Movie Name" style="width:100%;height:100%;object-fit:cover;">
+* Or set a background-image in CSS for each poster
+*/
+.movie-poster-placeholder {
+font-size: 50px;
+text-align: center;
+color: rgba(255, 255, 255, 0.5);
+line-height: 1.2;
+}
+.movie-poster-placeholder .icon {
+font-size: 55px;
+display: block;
+margin-bottom: 6px;
+}
+.movie-poster-placeholder .label {
+font-size: 0.75em;
+letter-spacing: 1px;
+color: rgba(255, 255, 255, 0.45);
+}
+.movie-name {
+padding: 14px 10px;
+font-size: 0.95em;
+color: var(--text-light);
+letter-spacing: 0.5px;
+font-weight: bold;
+background: rgba(0, 0, 0, 0.3);
+}
+.btn-continue {
+display: block;
+margin: 30px auto 0;
+background: linear-gradient(135deg, #4a8c3f, #3d7235);
+color: #fff;
+border: 2px solid #5da84e;
+padding: 14px 45px;
+font-size: 1.15em;
+border-radius: 50px;
+cursor: pointer;
+font-family: 'Georgia', serif;
+letter-spacing: 1px;
+transition: all 0.3s ease;
+box-shadow: 0 8px 25px rgba(60, 140, 50, 0.3);
+opacity: 0.5;
+pointer-events: none;
+}
+.btn-continue.enabled {
+opacity: 1;
+pointer-events: auto;
+cursor: pointer;
+}
+.btn-continue.enabled:hover {
+transform: scale(1.05);
+box-shadow: 0 12px 35px rgba(70, 160, 55, 0.5);
+}
+
+/* ============ SCREEN 3: SNACKS & DRINKS ============ */
+.snack-section {
+margin-bottom: 25px;
+}
+.snack-section h3 {
+font-size: 1.4em;
+color: var(--gold-light);
+margin-bottom: 15px;
+text-align: center;
+letter-spacing: 1px;
+}
+.option-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 14px;
+}
+@media (max-width: 500px) {
+.option-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+}
+}
+.option-card {
+background: var(--card-bg);
+border: 2px solid rgba(212, 168, 83, 0.2);
+border-radius: 16px;
+padding: 20px 15px;
+text-align: center;
+cursor: pointer;
+transition: all 0.3s ease;
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.option-card:hover {
+border-color: var(--gold);
+transform: translateY(-4px);
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 168, 83, 0.15);
+}
+.option-card.selected {
+border-color: var(--gold-light) !important;
+box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.3), 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+background: #2a1a15;
+}
+.option-emoji {
+font-size: 45px;
+display: block;
+margin-bottom: 8px;
+}
+.option-label {
+font-size: 0.95em;
+color: var(--text-light);
+letter-spacing: 0.5px;
+font-weight: bold;
+}
+.option-price {
+font-size: 0.75em;
+color: #a08060;
+margin-top: 4px;
+}
+.btn-confirm-snacks {
+display: block;
+margin: 30px auto 0;
+background: linear-gradient(135deg, #4a8c3f, #3d7235);
+color: #fff;
+border: 2px solid #5da84e;
+padding: 14px 45px;
+font-size: 1.15em;
+border-radius: 50px;
+cursor: pointer;
+font-family: 'Georgia', serif;
+letter-spacing: 1px;
+transition: all 0.3s ease;
+box-shadow: 0 8px 25px rgba(60, 140, 50, 0.3);
+opacity: 0.5;
+pointer-events: none;
+}
+.btn-confirm-snacks.enabled {
+opacity: 1;
+pointer-events: auto;
+cursor: pointer;
+}
+.btn-confirm-snacks.enabled:hover {
+transform: scale(1.05);
+box-shadow: 0 12px 35px rgba(70, 160, 55, 0.5);
+}
+
+/* ============ SCREEN 4: TICKET ============ */
+.ticket-wrapper {
+perspective: 1000px;
+}
+.ticket {
+background: var(--ticket-bg);
+color: var(--ticket-text);
+border-radius: 12px;
+position: relative;
+box-shadow:
+0 20px 50px rgba(0, 0, 0, 0.6),
+0 0 60px rgba(180, 130, 50, 0.2);
+overflow: hidden;
+max-width: 500px;
+margin: 0 auto;
+font-family: 'Courier New', 'Georgia', serif;
+}
+/* Ticket header */
+.ticket-header {
+background: linear-gradient(135deg, #8b1a1a, #5c0e0e);
+color: #fdf5e6;
+padding: 20px 25px;
+text-align: center;
+border-bottom: 3px dashed #d4a853;
+position: relative;
+}
+.ticket-header .cinema-name {
+font-size: 1.6em;
+letter-spacing: 3px;
+font-weight: bold;
+text-transform: uppercase;
+font-family: 'Georgia', serif;
+text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+.ticket-header .cinema-subtitle {
+font-size: 0.7em;
+letter-spacing: 2px;
+color: #f0d78c;
+margin-top: 2px;
+text-transform: uppercase;
+}
+.ticket-body {
+padding: 25px;
+position: relative;
+}
+.ticket-movie-title {
+font-size: 1.8em;
+font-weight: bold;
+text-align: center;
+letter-spacing: 2px;
+color: #5c0e0e;
+margin-bottom: 18px;
+font-family: 'Georgia', serif;
+text-transform: uppercase;
+}
+.ticket-details {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px 20px;
+font-size: 0.9em;
+letter-spacing: 0.5px;
+}
+.ticket-detail-item {
+display: flex;
+flex-direction: column;
+}
+.ticket-detail-item .detail-label {
+font-size: 0.65em;
+text-transform: uppercase;
+color: #8b5e3c;
+letter-spacing: 2px;
+font-weight: bold;
+}
+.ticket-detail-item .detail-value {
+font-size: 1.05em;
+font-weight: bold;
+color: #2c1810;
+font-family: 'Georgia', serif;
+}
+.ticket-divider {
+border: none;
+border-top: 2px dashed #c9a87c;
+margin: 18px 0;
+}
+.ticket-extras {
+text-align: center;
+font-size: 0.9em;
+color: #5c3a1e;
+letter-spacing: 1px;
+}
+.ticket-extras span {
+display: inline-block;
+background: #fdf0e0;
+padding: 6px 14px;
+border-radius: 20px;
+margin: 4px;
+font-weight: bold;
+border: 1px solid #e0c8a0;
+}
+.ticket-footer {
+background: #fdf0e0;
+padding: 16px 25px;
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+border-top: 2px dashed #d4a853;
+position: relative;
+}
+.ticket-barcode {
+font-family: 'Courier New', monospace;
+font-size: 0.55em;
+letter-spacing: 1px;
+color: #4a3020;
+line-height: 1;
+opacity: 0.7;
+word-break: break-all;
+}
+.ticket-stamp {
+font-size: 1.2em;
+font-weight: bold;
+color: #8b1a1a;
+border: 3px solid #8b1a1a;
+padding: 8px 16px;
+border-radius: 8px;
+transform: rotate(-8deg);
+letter-spacing: 2px;
+font-family: 'Georgia', serif;
+white-space: nowrap;
+background: rgba(255, 255, 255, 0.4);
+}
+/* Perforation effect on right side */
+.ticket::after {
+content: '';
+position: absolute;
+right: 0;
+top: 0;
+bottom: 0;
+width: 14px;
+background:
+radial-gradient(circle at 7px 0px, transparent 5.5px, #fdf5e6 5.5px, #fdf5e6 6.5px, transparent 6.5px) repeat-y,
+radial-gradient(circle at 7px 0px, transparent 5.5px, #fdf0e0 5.5px, #fdf0e0 6.5px, transparent 6.5px) repeat-y;
+background-size: 14px 13px;
+background-position: 0 6px, 0 0;
+z-index: 1;
+opacity: 0.5;
+}
+@media (max-width: 500px) {
+.ticket {
+border-radius: 8px;
+}
+.ticket-movie-title {
+font-size: 1.3em;
+}
+.ticket-details {
+grid-template-columns: 1fr;
+gap: 8px;
+}
+.ticket-header .cinema-name {
+font-size: 1.2em;
+}
+.ticket-stamp {
+font-size: 0.9em;
+padding: 6px 10px;
+}
+}
+.btn-reset {
+display: block;
+margin: 25px auto 0;
+background: transparent;
+color: #c9a87c;
+border: 1px solid rgba(201, 168, 124, 0.5);
+padding: 10px 30px;
+font-size: 0.9em;
+border-radius: 50px;
+cursor: pointer;
+font-family: 'Georgia', serif;
+letter-spacing: 1px;
+transition: all 0.3s ease;
+}
+.btn-reset:hover {
+border-color: var(--gold);
+color: var(--gold-light);
+background: rgba(212, 168, 83, 0.08);
+}
+
+/* Confetti burst */
+.confetti-container {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 200;
+}
+.confetti-piece {
+position: absolute;
+width: 12px;
+height: 12px;
+border-radius: 3px;
+animation: confettiFall 2.5s ease-out forwards;
+}
+@keyframes confettiFall {
+0% {
+transform: translateY(-100px) rotate(0deg) scale(1);
+opacity: 1;
+}
+100% {
+transform: translateY(105vh) rotate(720deg) scale(0.3);
+opacity: 0;
+}
+}
+
+/* Selection highlight pulse */
+@keyframes pulseGold {
+0%,
+100% {
+box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.3);
+}
+50% {
+box-shadow: 0 0 0 10px rgba(212, 168, 83, 0.05);
+}
+}
+.pulse-highlight {
+animation: pulseGold 1.5s ease-in-out infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Popup message (for No button feedback) -->
+<div class="message-popup" id="messagePopup"></div>
+
+<!-- Confetti container -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- Main container -->
+<div class="main-container">
+
+<!-- ==================== SCREEN 1: PROPOSAL ==================== -->
+<div class="screen active" id="screen1">
+<div class="proposal-card">
+<div class="proposal-icon">🍿</div>
+<h1 class="proposal-title">Movie Date Night?</h1>
+<p class="proposal-subtitle">Just us, cozy blankets, and the big screen at home.</p>
+<p class="proposal-detail">I'll handle everything — you just pick the movie. 💕</p>
+<div class="button-row" id="buttonRow">
+<button class="btn-yes" id="btnYes" onclick="sayYes()">Yes! 💖</button>
+<button class="btn-no" id="btnNo">No... 😅</button>
+</div>
+<div class="no-attempt-counter" id="noCounter"></div>
+</div>
+</div>
+
+<!-- ==================== SCREEN 2: MOVIE SELECTION ==================== -->
+<div class="screen" id="screen2">
+<h2 class="section-title">🎬 Pick Your Movie</h2>
+<p class="section-subtitle">Choose one of these for our date night...</p>
+<div class="movie-grid" id="movieGrid">
+<!-- Movie 1 -->
+<div class="movie-card" data-movie="The Notebook" onclick="selectMovie(this)">
+<div class="movie-poster">
+<!-- REPLACE: Add your own image here -->
+<!-- <img src="images/notebook.jpg" alt="The Notebook" style="width:100%;height:100%;object-fit:cover;"> -->
+<div class="movie-poster-placeholder">
+<span class="icon">📖</span>
+<span class="label">POSTER</span>
+</div>
+</div>
+<div class="movie-name">The Notebook</div>
+</div>
+<!-- Movie 2 -->
+<div class="movie-card" data-movie="La La Land" onclick="selectMovie(this)">
+<div class="movie-poster">
+<!-- REPLACE: Add your own image here -->
+<div class="movie-poster-placeholder">
+<span class="icon">🎹</span>
+<span class="label">POSTER</span>
+</div>
+</div>
+<div class="movie-name">La La Land</div>
+</div>
+<!-- Movie 3 -->
+<div class="movie-card" data-movie="10 Things I Hate About You" onclick="selectMovie(this)">
+<div class="movie-poster">
+<!-- REPLACE: Add your own image here -->
+<div class="movie-poster-placeholder">
+<span class="icon">💌</span>
+<span class="label">POSTER</span>
+</div>
+</div>
+<div class="movie-name">10 Things I Hate About You</div>
+</div>
+<!-- Movie 4 -->
+<div class="movie-card" data-movie="Crazy Rich Asians" onclick="selectMovie(this)">
+<div class="movie-poster">
+<!-- REPLACE: Add your own image here -->
+<div class="movie-poster-placeholder">
+<span class="icon">💎</span>
+<span class="label">POSTER</span>
+</div>
+</div>
+<div class="movie-name">Crazy Rich Asians</div>
+</div>
+<!-- Movie 5 -->
+<div class="movie-card" data-movie="Pride & Prejudice" onclick="selectMovie(this)">
+<div class="movie-poster">
+<!-- REPLACE: Add your own image here -->
+<div class="movie-poster-placeholder">
+<span class="icon">🏰</span>
+<span class="label">POSTER</span>
+</div>
+</div>
+<div class="movie-name">Pride &amp; Prejudice</div>
+</div>
+<!-- Movie 6 -->
+<div class="movie-card" data-movie="How to Lose a Guy in 10 Days" onclick="selectMovie(this)">
+<div class="movie-poster">
+<!-- REPLACE: Add your own image here -->
+<div class="movie-poster-placeholder">
+<span class="icon">🌹</span>
+<span class="label">POSTER</span>
+</div>
+</div>
+<div class="movie-name">How to Lose a Guy in 10 Days</div>
+</div>
+</div>
+<button class="btn-continue" id="btnContinueMovie" onclick="goToSnacks()">Next: Pick Snacks 🍿</button>
+</div>
+
+<!-- ==================== SCREEN 3: SNACKS & DRINKS ==================== -->
+<div class="screen" id="screen3">
+<h2 class="section-title">🍿 Snacks & Drinks</h2>
+<p class="section-subtitle">What should we have during the movie?</p>
+
+<div class="snack-section">
+<h3>🥨 Popcorn Flavor</h3>
+<div class="option-grid" id="snackGrid">
+<div class="option-card" data-snack="Salted Popcorn" onclick="selectSnack(this)">
+<span class="option-emoji">🧂</span>
+<span class="option-label">Salted</span>
+<span class="option-price">Classic & Crispy</span>
+</div>
+<div class="option-card" data-snack="Buttered Popcorn" onclick="selectSnack(this)">
+<span class="option-emoji">🧈</span>
+<span class="option-label">Buttered</span>
+<span class="option-price">Rich & Warm</span>
+</div>
+<div class="option-card" data-snack="Caramel Popcorn" onclick="selectSnack(this)">
+<span class="option-emoji">🍯</span>
+<span class="option-label">Caramel</span>
+<span class="option-price">Sweet & Crunchy</span>
+</div>
+</div>
+</div>
+
+<div class="snack-section">
+<h3>🥤 Drink</h3>
+<div class="option-grid" id="drinkGrid">
+<div class="option-card" data-drink="Blue Raspberry Slushie" onclick="selectDrink(this)">
+<span class="option-emoji">🫐</span>
+<span class="option-label">Blue Slushie</span>
+<span class="option-price">Icy & Fruity</span>
+</div>
+<div class="option-card" data-drink="Strawberry Slushie" onclick="selectDrink(this)">
+<span class="option-emoji">🍓</span>
+<span class="option-label">Berry Slushie</span>
+<span class="option-price">Sweet & Refreshing</span>
+</div>
+<div class="option-card" data-drink="White Wine" onclick="selectDrink(this)">
+<span class="option-emoji">🥂</span>
+<span class="option-label">White Wine</span>
+<span class="option-price">Crisp & Elegant</span>
+</div>
+</div>
+</div>
+
+<button class="btn-confirm-snacks" id="btnConfirmSnacks" onclick="goToTicket()">Get My Ticket! 🎟️</button>
+</div>
+
+<!-- ==================== SCREEN 4: TICKET ==================== -->
+<div class="screen" id="screen4">
+<h2 class="section-title" style="margin-bottom:5px;">🎟️ Your Movie Ticket</h2>
+<p class="section-subtitle" style="margin-bottom:20px;">Here's what our date night looks like...</p>
+<div class="ticket-wrapper">
+<div class="ticket" id="finalTicket">
+<div class="ticket-header">
+<div class="cinema-name">🏠 Living Room Cinema</div>
+<div class="cinema-subtitle">Private Screening • Est. 2024</div>
+</div>
+<div class="ticket-body">
+<div class="ticket-movie-title" id="ticketMovie">—</div>
+<hr class="ticket-divider">
+<div class="ticket-details">
+<div class="ticket-detail-item">
+<span class="detail-label">Date</span>
+<span class="detail-value" id="ticketDate">—</span>
+</div>
+<div class="ticket-detail-item">
+<span class="detail-label">Time</span>
+<span class="detail-value">7:30 PM</span>
+</div>
+<div class="ticket-detail-item">
+<span class="detail-label">Seat</span>
+<span class="detail-value">VIP Couch 🛋️</span>
+</div>
+<div class="ticket-detail-item">
+<span class="detail-label">Guest</span>
+<span class="detail-value">💕 You</span>
+</div>
+</div>
+<hr class="ticket-divider">
+<div class="ticket-extras">
+<span id="ticketSnack">🍿 —</span>
+<span id="ticketDrink">🥤 —</span>
+</div>
+</div>
+<div class="ticket-footer">
+<div class="ticket-barcode" id="ticketBarcode">|| ||| || || |||| | ||||| || || | ||| |||| || |</div>
+<div class="ticket-stamp">ADMIT<br>ONE</div>
+</div>
+</div>
+</div>
+<button class="btn-reset" onclick="resetAll()">🔄 Plan Another Date</button>
+</div>
+
+</div>
+
+<script>
+// ============ GLOBAL STATE ============
+let selectedMovie = null;
+let selectedSnack = null;
+let selectedDrink = null;
+let noAttempts = 0;
+let noButtonScale = 1;
+const noButtonMinScale = 0.2;
+const noButtonShrinkFactor = 0.78;
+
+// ============ FLOATING HEARTS ============
+function createFloatingHearts() {
+const container = document.getElementById('heartsBg');
+const hearts = ['❤️', '💕', '💖', '💗', '💝', '✨', '💫', '🌹'];
+for (let i = 0; i < 18; i++) {
+const span = document.createElement('span');
+span.className = 'heart-float';
+span.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+span.style.left = Math.random() * 95 + '%';
+span.style.animationDuration = (8 + Math.random() * 16) + 's';
+span.style.animationDelay = Math.random() * 14 + 's';
+span.style.fontSize = (14 + Math.random() * 28) + 'px';
+container.appendChild(span);
+}
+}
+createFloatingHearts();
+
+// ============ SCREEN NAVIGATION ============
+function showScreen(screenId) {
+document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+const target = document.getElementById(screenId);
+if (target) {
+target.classList.add('active');
+// Re-trigger animation
+target.style.animation = 'none';
+target.offsetHeight; // reflow
+target.style.animation = 'fadeSlideIn 0.6s ease-out';
+}
+window.scrollTo({ top: 0, behavior: 'smooth' });
+// Scroll main container to top
+document.querySelector('.main-container').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ============ CONFETTI ============
+function spawnConfetti() {
+const container = document.getElementById('confettiContainer');
+const colors = ['#f0d78c', '#d4a853', '#e74c3c', '#f5c842', '#ff6b6b', '#ffd93d',
+'#ff8a5c', '#ea5455', '#f7dc6f', '#bb8fce', '#85c1e9', '#82e0aa'
+];
+for (let i = 0; i < 120; i++) {
+const piece = document.createElement('div');
+piece.className = 'confetti-piece';
+piece.style.left = Math.random() * 100 + '%';
+piece.style.top = -(Math.random() * 60) + 'px';
+piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+piece.style.width = (8 + Math.random() * 14) + 'px';
+piece.style.height = (8 + Math.random() * 14) + 'px';
+piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+piece.style.animationDuration = (1.8 + Math.random() * 3) + 's';
+piece.style.animationDelay = Math.random() * 0.8 + 's';
+container.appendChild(piece);
+// Remove after animation
+setTimeout(() => piece.remove(), 3500);
+}
+}
+
+// ============ MESSAGE POPUP ============
+function showPopupMessage(msg) {
+const popup = document.getElementById('messagePopup');
+popup.textContent = msg;
+popup.classList.remove('show');
+void popup.offsetWidth;
+popup.classList.add('show');
+clearTimeout(popup._timeout);
+popup._timeout = setTimeout(() => {
+popup.classList.remove('show');
+}, 1800);
+}
+
+// ============ SCREEN 1: NO BUTTON BEHAVIOR ============
+const btnNo = document.getElementById('btnNo');
+const buttonRow = document.getElementById('buttonRow');
+const noCounter = document.getElementById('noCounter');
+
+const noMessages = [
+"Nice try! 😜",
+"That's not an option! 💕",
+"Think again... 🧐",
+"Nope, try the other button! 😄",
+"Are you sure? Really sure? 🤔",
+"You're funny! But no. 😘",
+"Keep trying... 😏",
+"Almost got it! (Not really) 😂",
+"The Yes button is lonely... 🥺",
+"Plot twist: No isn't working! 🎬",
+"I'll keep dodging! 🏃‍♂️💨",
+"So close yet so far! 🙈",
+"Maybe try Yes? Just a thought... 💡",
+"Error 404: 'No' not found 🔍",
+"This button is shy now 🫣",
+];
+
+function moveNoButton() {
+noAttempts++;
+noButtonScale *= noButtonShrinkFactor;
+if (noButtonScale < noButtonMinScale) noButtonScale = noButtonMinScale;
+
+// Update button scale
+btnNo.style.transform = `scale(${noButtonScale})`;
+btnNo.style.transition = 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)';
+
+// Move button randomly within the row
+const rowRect = buttonRow.getBoundingClientRect();
+const btnRect = btnNo.getBoundingClientRect();
+const maxX = rowRect.width - btnRect.width;
+const maxY = rowRect.height - btnRect.height;
+
+// Allow button to break out of row sometimes
+const breakoutX = (Math.random() - 0.5) * 200;
+const breakoutY = (Math.random() - 0.5) * 120;
+
+const randomX = Math.max(-60, Math.min(maxX + 60, (Math.random() * maxX) + breakoutX));
+const randomY = Math.max(-40, Math.min(maxY + 40, (Math.random() * maxY) + breakoutY));
+
+btnNo.style.position = 'relative';
+btnNo.style.left = randomX + 'px';
+btnNo.style.top = randomY + 'px';
+
+// Show message
+const msgIndex = Math.min(noAttempts - 1, noMessages.length - 1);
+showPopupMessage(noMessages[msgIndex]);
+
+// Update counter
+noCounter.textContent = `"No" attempted: ${noAttempts} time${noAttempts > 1 ? 's' : ''}`;
+noCounter.classList.add('visible');
+
+// If button gets very small, add extra visual cue
+if (noButtonScale <= 0.35) {
+btnNo.style.opacity = '0.6';
+btnNo.style.borderStyle = 'dashed';
+}
+}
+
+// On hover (desktop) - move away
+btnNo.addEventListener('mouseover', function(e) {
+if (noAttempts < 15) { // Keep it movable
+moveNoButton();
+}
+});
+
+// On click/touch (all devices) - move away AND shrink
+btnNo.addEventListener('click', function(e) {
+e.preventDefault();
+moveNoButton();
+// Also trigger a little shake on the Yes button to draw attention
+const btnYes = document.getElementById('btnYes');
+btnYes.style.transform = 'scale(1.12)';
+setTimeout(() => { btnYes.style.transform = 'scale(1)'; }, 200);
+btnYes.style.boxShadow = '0 0 40px rgba(70,160,55,0.8)';
+setTimeout(() => { btnYes.style.boxShadow = '0 8px 25px rgba(60,140,50,0.35)'; }, 400);
+});
+
+// Touch events for mobile
+btnNo.addEventListener('touchstart', function(e) {
+e.preventDefault();
+moveNoButton();
+const btnYes = document.getElementById('btnYes');
+btnYes.style.transform = 'scale(1.12)';
+setTimeout(() => { btnYes.style.transform = 'scale(1)'; }, 200);
+btnYes.style.boxShadow = '0 0 40px rgba(70,160,55,0.8)';
+setTimeout(() => { btnYes.style.boxShadow = '0 8px 25px rgba(60,140,50,0.35)'; }, 400);
+});
+
+// ============ SCREEN 1: YES BUTTON ============
+function sayYes() {
+spawnConfetti();
+showPopupMessage('Yay! I knew it! 💖🎉');
+// Delay transition slightly for confetti effect
+setTimeout(() => {
+showScreen('screen2');
+// Extra confetti burst
+setTimeout(spawnConfetti, 400);
+}, 600);
+}
+
+// ============ SCREEN 2: MOVIE SELECTION ============
+function selectMovie(card) {
+// Deselect all
+document.querySelectorAll('#movieGrid .movie-card').forEach(c => {
+c.classList.remove('selected', 'pulse-highlight');
+});
+// Select this one
+card.classList.add('selected', 'pulse-highlight');
+selectedMovie = card.getAttribute('data-movie');
+// Enable continue button
+const btn = document.getElementById('btnContinueMovie');
+btn.classList.add('enabled');
+btn.style.opacity = '1';
+btn.style.pointerEvents = 'auto';
+}
+
+function goToSnacks() {
+if (!selectedMovie) {
+showPopupMessage('Please pick a movie first! 🎬');
+return;
+}
+showScreen('screen3');
+}
+
+// ============ SCREEN 3: SNACK & DRINK SELECTION ============
+function selectSnack(card) {
+document.querySelectorAll('#snackGrid .option-card').forEach(c => {
+c.classList.remove('selected', 'pulse-highlight');
+});
+card.classList.add('selected', 'pulse-highlight');
+selectedSnack = card.getAttribute('data-snack');
+checkSnackDrinkReady();
+}
+
+function selectDrink(card) {
+document.querySelectorAll('#drinkGrid .option-card').forEach(c => {
+c.classList.remove('selected', 'pulse-highlight');
+});
+card.classList.add('selected', 'pulse-highlight');
+selectedDrink = card.getAttribute('data-drink');
+checkSnackDrinkReady();
+}
+
+function checkSnackDrinkReady() {
+const btn = document.getElementById('btnConfirmSnacks');
+if (selectedSnack && selectedDrink) {
+btn.classList.add('enabled');
+btn.style.opacity = '1';
+btn.style.pointerEvents = 'auto';
+}
+}
+
+function goToTicket() {
+if (!selectedSnack || !selectedDrink) {
+showPopupMessage('Please pick both a snack and a drink! 🍿🥤');
+return;
+}
+// Populate ticket
+document.getElementById('ticketMovie').textContent = selectedMovie;
+document.getElementById('ticketSnack').textContent = '🍿 ' + selectedSnack;
+document.getElementById('ticketDrink').textContent = '🥤 ' + selectedDrink;
+// Set date (next Saturday)
+const now = new Date();
+const daysUntilSaturday = (6 - now.getDay() + 7) % 7 || 7;
+const saturday = new Date(now);
+saturday.setDate(now.getDate() + daysUntilSaturday);
+const dateStr = saturday.toLocaleDateString('en-US', {
+weekday: 'long',
+month: 'long',
+day: 'numeric',
+year: 'numeric'
+});
+document.getElementById('ticketDate').textContent = dateStr;
+// Random barcode
+document.getElementById('ticketBarcode').textContent =
+'|||' + Math.random().toString(36).substring(2, 10).toUpperCase() +
+'||' + Math.random().toString(36).substring(2, 6).toUpperCase() +
+'|||' + Date.now().toString(36).toUpperCase();
+
+showScreen('screen4');
+spawnConfetti();
+setTimeout(spawnConfetti, 500);
+}
+
+// ============ RESET ============
+function resetAll() {
+selectedMovie = null;
+selectedSnack = null;
+selectedDrink = null;
+noAttempts = 0;
+noButtonScale = 1;
+
+// Reset No button
+btnNo.style.transform = 'scale(1)';
+btnNo.style.position = 'relative';
+btnNo.style.left = '0px';
+btnNo.style.top = '0px';
+btnNo.style.opacity = '1';
+btnNo.style.borderStyle = 'solid';
+btnNo.style.transition = 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)';
+noCounter.textContent = '';
+noCounter.classList.remove('visible');
+
+// Reset movie selection
+document.querySelectorAll('#movieGrid .movie-card').forEach(c => {
+c.classList.remove('selected', 'pulse-highlight');
+});
+document.getElementById('btnContinueMovie').classList.remove('enabled');
+document.getElementById('btnContinueMovie').style.opacity = '0.5';
+document.getElementById('btnContinueMovie').style.pointerEvents = 'none';
+
+// Reset snack/drink selection
+document.querySelectorAll('#snackGrid .option-card, #drinkGrid .option-card').forEach(c => {
+c.classList.remove('selected', 'pulse-highlight');
+});
+document.getElementById('btnConfirmSnacks').classList.remove('enabled');
+document.getElementById('btnConfirmSnacks').style.opacity = '0.5';
+document.getElementById('btnConfirmSnacks').style.pointerEvents = 'none';
+
+showScreen('screen1');
+spawnConfetti();
+}
+</script>
+</body>
+</html>
+
